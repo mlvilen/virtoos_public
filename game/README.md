@@ -14,3 +14,14 @@ Open `index.html` in a modern browser, or serve this folder locally with `python
 - Short synthesized sound cues produced with Web Audio, so no audio downloads are needed.
 
 Controls: `Ctrl/⌘ Z` to undo, `H` for a hint, and `Esc` to close a menu or dialog.
+
+## Deploy to Cloudflare
+
+This is a static site and does not need a build step. From the repository root, authenticate with Wrangler and deploy:
+
+```sh
+npx wrangler login
+npx wrangler deploy
+```
+
+The root `wrangler.jsonc` serves this folder as static assets. For automatic deployments, connect the repository to Cloudflare Workers Builds, leave the build command empty, and use `npx wrangler deploy` as the deploy command.
