@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#087c55" />
+  <title>Solitaire</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Open game menu"><span></span><span></span><span></span></button>
+      <div class="brand"><span class="brand-mark">♠</span><span>Microsoft Solitaire</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-waves" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
+        <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1 1.8-1.4-.5a8.5 8.5 0 0 1-1.5.9l-.2 1.5h-2.1l-.3-1.4a8 8 0 0 1-1.8 0l-.8 1.2-1.9-.9.4-1.4a8 8 0 0 1-1.3-1.3l-1.4.2-.7-2 1.3-.7a8 8 0 0 1-.1-1.8l-1.3-.8.8-1.9 1.4.4a8 8 0 0 1 1.3-1.3l-.2-1.4 2-.7.7 1.3a8 8 0 0 1 1.8-.1l.8-1.3 1.9.8-.4 1.4a8 8 0 0 1 1.3 1.3l1.4-.2.7 2-1.3.7a8 8 0 0 1 .1 1.8l1.3.8-.8 1.9-1.4-.4"/></svg></button>
+        <button class="profile-button" aria-label="Player profile">V</button>
+      </div>
+    </header>
+    <section class="game-wrap" aria-label="Klondike Solitaire game">
+      <div class="game-heading"><div><div class="eyebrow">KLONDIKE</div><h1>Solitaire</h1></div><button class="new-game-button" id="newGameTop"><span>＋</span> New game</button></div>
+      <div class="game-toolbar">
+        <div class="stats"><div><small>TIME</small><strong id="timer">00:00</strong></div><div><small>SCORE</small><strong id="score">0</strong></div><div><small>MOVES</small><strong id="moves">0</strong></div></div>
+        <div class="toolbar-buttons"><button id="undoButton" class="tool-button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button id="hintButton" class="tool-button" title="Hint (H)" aria-label="Hint">✦</button><button id="autoButton" class="options-button auto-button" aria-pressed="false" title="Play available moves automatically">Auto</button><button id="optionsButton" class="options-button">Options <span>⌄</span></button></div>
+      </div>
+      <div class="board" id="board" aria-label="Solitaire board">
+        <div class="top-row" id="topRow"><div class="stock-and-waste"><div class="pile" id="stock" role="button" tabindex="0" aria-label="Draw from stock"></div><div class="pile waste" id="waste"></div></div><div class="foundations" id="foundations"></div></div>
+        <div class="tableau" id="tableau"></div>
+      </div>
+      <footer class="game-footer"><span id="drawLabel">Draw 1</span><span class="dot">•</span><span>Standard scoring</span><span id="gameStatus" role="status" aria-live="polite"></span><button id="howToPlay">How to play</button></footer>
+    </section>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true"><button class="close-menu" id="closeMenu" aria-label="Close menu">×</button><div class="menu-logo">♠</div><h2>Solitaire</h2><button id="menuNewGame">New game <span>›</span></button><button id="menuRestart">Restart this game <span>›</span></button><button id="menuUndo">Undo <span>↶</span></button><div class="menu-rule"></div><button id="menuSound">Sound <span id="soundStatus">On</span></button><button id="menuHelp">How to play <span>›</span></button><div class="menu-foot" id="menuDrawLabel">Classic Klondike · Draw one</div></aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  </main>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
